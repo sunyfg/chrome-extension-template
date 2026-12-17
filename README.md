@@ -8,6 +8,7 @@
 - React 19 + TypeScript（`strict` + `noUncheckedIndexedAccess`）
 - Tailwind CSS v4 + [shadcn/ui](https://ui.shadcn.com/)（new-york 风格，neutral 主题）
 - Axios 请求封装（`src/services/api/request.ts`）
+- 数据存储封装（`src/services/storage/`：Chrome Storage + IndexedDB）
 - pnpm（项目使用 `pnpm-lock.yaml`，请勿使用 npm / yarn）
 - 已预装但尚未接入配置：`vitest`、`@playwright/test`、`zod`、`zustand`
 
@@ -53,7 +54,7 @@ pnpm compile
 ├── src/
 │   ├── components/ui/    # shadcn/ui 组件
 │   ├── services/api/     # Axios 请求封装
-│   ├── services/storage/ # Chrome Storage + IndexedDB 封装
+│   ├── services/storage/ # Chrome Storage + IndexedDB 封装（使用说明见同目录 README.md）
 │   ├── utils/cn.ts       # className 合并工具
 │   └── ...               # components / constants / hooks / stores / types / utils
 ├── public/               # 原样拷贝，通过绝对路径引用（如 /wxt.svg）
