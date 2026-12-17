@@ -53,6 +53,7 @@ pnpm compile
 ├── src/
 │   ├── components/ui/    # shadcn/ui 组件
 │   ├── services/api/     # Axios 请求封装
+│   ├── services/storage/ # Chrome Storage + IndexedDB 封装
 │   ├── utils/cn.ts       # className 合并工具
 │   └── ...               # components / constants / hooks / stores / types / utils
 ├── public/               # 原样拷贝，通过绝对路径引用（如 /wxt.svg）
