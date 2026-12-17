@@ -6,8 +6,10 @@
 
 - [WXT](https://wxt.dev/) — 浏览器扩展框架，根据 `entrypoints/` 自动生成 manifest
 - React 19 + TypeScript（`strict` + `noUncheckedIndexedAccess`）
+- Tailwind CSS v4 + [shadcn/ui](https://ui.shadcn.com/)（new-york 风格，neutral 主题）
+- Axios 请求封装（`src/services/api/request.ts`）
 - pnpm（项目使用 `pnpm-lock.yaml`，请勿使用 npm / yarn）
-- 已预装但尚未接入配置：`vitest`、`@playwright/test`、`tailwindcss`、`axios`、`zod`、`zustand`
+- 已预装但尚未接入配置：`vitest`、`@playwright/test`、`zod`、`zustand`
 
 ## 快速开始
 
@@ -46,10 +48,17 @@ pnpm compile
 │   └── popup/            # popup 页面（React）
 │       ├── index.html
 │       ├── main.tsx
-│       └── App.tsx
+│       ├── App.tsx
+│       └── style.css     # Tailwind 入口 + shadcn/ui 主题变量
+├── src/
+│   ├── components/ui/    # shadcn/ui 组件
+│   ├── services/api/     # Axios 请求封装
+│   ├── utils/cn.ts       # className 合并工具
+│   └── ...               # components / constants / hooks / stores / types / utils
 ├── public/               # 原样拷贝，通过绝对路径引用（如 /wxt.svg）
 ├── assets/               # 通过 import 引入的静态资源
-├── wxt.config.ts         # WXT 配置
+├── components.json       # shadcn/ui 配置
+├── wxt.config.ts         # WXT 配置（已接入 @tailwindcss/vite）
 └── tsconfig.json         # 继承 .wxt/tsconfig.json
 ```
 
@@ -58,7 +67,14 @@ pnpm compile
 - **入口即配置**：在 `entrypoints/` 下新增文件或目录即可添加扩展功能，没有手写的 `manifest.json`。例如新增 `entrypoints/options/index.html` 即可得到 options 页面。
 - **Popup manifest 字段**：通过 `entrypoints/popup/index.html` 中的 meta 标签声明，例如 `<meta name="manifest.type" content="browser_action" />`。
 - **静态资源**：`public/` 下的文件原样拷贝，用绝对路径引用（`/wxt.svg`）；`assets/` 下的资源通过 `import` 引入。
-- **路径别名**：`@/` 和 `~/` 指向**仓库根目录**，不是 `src/`；本项目没有 `src/` 目录。
+- **路径别名**：`@/` 和 `~/` 指向**仓库根目录**，业务代码放在 `src/` 下，因此导入写法为 `@/src/services/api/request`。
+- **shadcn/ui**：通过 `components.json` 管理，组件生成在 `src/components/ui`。新增组件：
+
+  ```bash
+  pnpm dlx shadcn@latest add card
+  ```
+
+  Tailwind 全局样式与主题变量位于 `entrypoints/popup/style.css`，class 合并使用 `@/src/utils/cn`。
 - **`.wxt/` 为生成目录**：已 gitignore，不要手动编辑。`tsconfig.json` 继承 `.wxt/tsconfig.json`，新克隆仓库后需先执行 `wxt prepare`（或 `pnpm install`）再做类型检查。
 - **自动导入**：`defineBackground`、`defineContentScript`、`browser`、`storage` 以及 React hooks 由 WXT 自动导入，无需手写 import。
 - **跨浏览器 API**：统一使用 `browser.*` 而非 `chrome.*`，WXT 会为两种浏览器做兼容。
@@ -66,6 +82,6 @@ pnpm compile
 
 ## 注意事项
 
-- `vitest`、`@playwright/test`、`tailwindcss`、`axios`、`zod`、`zustand` 虽然已安装，但**尚未配置生效**：没有 test / playwright / tailwind 配置文件，也没有 `@import "tailwindcss"`。在使用前需要先完成对应配置。
+- `vitest`、`@playwright/test`、`zod`、`zustand` 虽然已安装，但**尚未配置生效**：没有 test / playwright 配置文件。在使用前需要先完成对应配置。
 - 构建由 Vite（WXT）完成，`build` 不包含 `tsc`；React / TS 的类型检查需单独运行 `pnpm compile`。
 - 首次使用请修改 `package.json` 中的 `name`、`description` 以及 `public/icon/` 下的图标，并更新 `entrypoints/popup/index.html` 中的标题。
