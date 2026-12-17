@@ -21,9 +21,10 @@ There is no `lint` or `test` script. `pnpm test` / `pnpm lint` will fail.
 - `.wxt/` is generated and gitignored — never edit it. `tsconfig.json` extends `.wxt/tsconfig.json`, so run `wxt prepare` (or `pnpm install`) before typechecking in a fresh clone.
 - WXT auto-imports `defineBackground`, `defineContentScript`, `browser`, `storage`, and React hooks; no import needed. Use `browser.*`, not `chrome.*` (WXT polyfills both browsers).
 - UI uses Tailwind CSS v4 via `@tailwindcss/vite` in `wxt.config.ts` and shadcn/ui configured in `components.json` (new-york, neutral). Theme tokens/global CSS live in `entrypoints/popup/style.css`; components go in `src/components/ui`; the `cn` helper is `src/utils/cn.ts`. Add components with `pnpm dlx shadcn@latest add <name>`.
+- State uses Zustand via `src/stores` (`createAppStore` with devtools + optional Chrome Storage persist; `createChromeStorageAdapter`). Docs: `src/stores/README.md`.
 - TypeScript is `strict` with `noUncheckedIndexedAccess`.
 
 ## Gotchas
 
-- `vitest`, `@playwright/test`, `zod`, and `zustand` are installed but not wired up: no test/playwright config. They do nothing until configured.
+- `vitest`, `@playwright/test`, and `zod` are installed but not wired up: no test/playwright config. They do nothing until configured.
 - React/TS compile via `pnpm compile`; the build uses Vite (WXT), so `tsc` is never part of `build`.

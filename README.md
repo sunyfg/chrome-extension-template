@@ -9,8 +9,9 @@
 - Tailwind CSS v4 + [shadcn/ui](https://ui.shadcn.com/)（new-york 风格，neutral 主题）
 - Axios 请求封装（`src/services/api/request.ts`）
 - 数据存储封装（`src/services/storage/`：Chrome Storage + IndexedDB）
+- 状态管理封装（`src/stores/`：Zustand + Chrome Storage 持久化）
 - pnpm（项目使用 `pnpm-lock.yaml`，请勿使用 npm / yarn）
-- 已预装但尚未接入配置：`vitest`、`@playwright/test`、`zod`、`zustand`
+- 已预装但尚未接入配置：`vitest`、`@playwright/test`、`zod`
 
 ## 快速开始
 
@@ -55,8 +56,9 @@ pnpm compile
 │   ├── components/ui/    # shadcn/ui 组件
 │   ├── services/api/     # Axios 请求封装
 │   ├── services/storage/ # Chrome Storage + IndexedDB 封装（使用说明见同目录 README.md）
+│   ├── stores/           # Zustand 状态管理封装（使用说明见同目录 README.md）
 │   ├── utils/cn.ts       # className 合并工具
-│   └── ...               # components / constants / hooks / stores / types / utils
+│   └── ...               # components / constants / hooks / types / utils
 ├── public/               # 原样拷贝，通过绝对路径引用（如 /wxt.svg）
 ├── assets/               # 通过 import 引入的静态资源
 ├── components.json       # shadcn/ui 配置
@@ -84,6 +86,6 @@ pnpm compile
 
 ## 注意事项
 
-- `vitest`、`@playwright/test`、`zod`、`zustand` 虽然已安装，但**尚未配置生效**：没有 test / playwright 配置文件。在使用前需要先完成对应配置。
+- `vitest`、`@playwright/test`、`zod` 虽然已安装，但**尚未配置生效**：没有 test / playwright 配置文件。在使用前需要先完成对应配置。
 - 构建由 Vite（WXT）完成，`build` 不包含 `tsc`；React / TS 的类型检查需单独运行 `pnpm compile`。
 - 首次使用请修改 `package.json` 中的 `name`、`description` 以及 `public/icon/` 下的图标，并更新 `entrypoints/popup/index.html` 中的标题。
